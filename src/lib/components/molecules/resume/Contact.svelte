@@ -1,14 +1,14 @@
 <script lang="ts">
-    import GitHubIcon from '$lib/icons/GitHubIcon.svelte';
-    import GlobeIcon from '$lib/icons/GlobeIcon.svelte';
-    import LinkedInIcon from '$lib/icons/LinkedInIcon.svelte';
-    import MailIcon from '$lib/icons/MailIcon.svelte';
-    import PinIcon from '$lib/icons/PinIcon.svelte';
-    import SuitcaseIcon from '$lib/icons/SuitcaseIcon.svelte';
-    import WatchIcon from '$lib/icons/WatchIcon.svelte';
-    import WebSiteIcon from '$lib/icons/WebSiteIcon.svelte';
+    import GitHubIcon from '#lib/icons/GitHubIcon.svelte';
+    import GlobeIcon from '#lib/icons/GlobeIcon.svelte';
+    import LinkedInIcon from '#lib/icons/LinkedInIcon.svelte';
+    import MailIcon from '#lib/icons/MailIcon.svelte';
+    import PinIcon from '#lib/icons/PinIcon.svelte';
+    import SuitcaseIcon from '#lib/icons/SuitcaseIcon.svelte';
+    import WatchIcon from '#lib/icons/WatchIcon.svelte';
+    import WebSiteIcon from '#lib/icons/WebSiteIcon.svelte';
 
-    import { calculateYearsSince } from '$lib/utils/dates';
+    import { calculateYearsSince } from '#lib/utils/dates.ts';
 
     export let yearsOfExperience: number;
 </script>

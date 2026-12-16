@@ -1,9 +1,9 @@
 <script>
-    import '$lib/scss/global.scss';
-    import { description, keywords, title, siteBaseUrl } from '$lib/data/meta';
-    import Header from '$lib/components/organisms/Header.svelte';
-    import Footer from '$lib/components/organisms/Footer.svelte';
-    import Hills from '$lib/components/organisms/Hills.svelte';
+    import '#lib/scss/global.scss';
+    import { description, keywords, title, siteBaseUrl } from '#lib/data/meta.ts';
+    import Header from '#lib/components/organisms/Header.svelte';
+    import Footer from '#lib/components/organisms/Footer.svelte';
+    import Hills from '#lib/components/organisms/Hills.svelte';
 </script>
 
 <svelte:head>
@@ -31,7 +31,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .page-wrapper {
         display: flex;

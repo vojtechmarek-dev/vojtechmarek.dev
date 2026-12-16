@@ -1,6 +1,6 @@
 <script lang="ts">
     import { onDestroy, onMount } from 'svelte';
-    import type { TerminalField } from '$lib/data/work-experiences';
+    import type { TerminalField } from '#lib/data/work-experiences.ts';
 
     export let command: string = 'cat README.md';
     export let varName: string = 'data';
@@ -84,29 +84,34 @@
     <div class="line">
         <span class="prompt">$</span>
         <span class="cmd"> {commandText}</span><!--
-        -->{#if animate && commandText.length < command.length}<span class="inline-cursor"
-                >{cursorVisible ? '_' : ' '}</span
-            >{/if}
+        -->{#if animate && commandText.length < command.length}<span class="inline-cursor">
+                {cursorVisible ? '_' : ' '}
+            </span>{/if}
     </div>
 
     {#if showConst}
         <div class="spacer"></div>
 
         <div class="line">
-            <span class="keyword">const</span><span class="punct"> </span><span class="identifier">{varName}</span><span class="eq">=</span><span class="punct">{'{'}</span>
+            <span class="keyword">const</span><span class="punct"> </span><span class="identifier">{varName}</span><span class="eq">=</span><span
+                class="punct"
+            >
+                {'{'}
+            </span>
         </div>
 
-        {#each fields.slice(0, visibleFields) as field}
+        {#each fields.slice(0, visibleFields) as field (field.key)}
             <div class="line indent">
-                <span class="key">{field.key}</span><span class="punct">: </span>{#if field.type === 'string'}<span class="string"
-                        >"{field.value}"</span
-                    >{:else if field.type === 'number'}<span class="number">{field.value}</span>{:else}<span class="identifier">{field.value}</span
-                    >{/if}<span class="punct">,</span>
+                <span class="key">{field.key}</span><span class="punct">: </span>{#if field.type === 'string'}<span class="string">
+                        "{field.value}"
+                    </span>{:else if field.type === 'number'}<span class="number">{field.value}</span>{:else}<span class="identifier">
+                        {field.value}
+                    </span>{/if}<span class="punct">,</span>
             </div>
         {/each}
 
         {#if showClosing}
-            <div class="line"><span class="punct">{'};'}</span></div>
+            <div class="line"><span class="punct">};</span></div>
         {/if}
     {/if}
 

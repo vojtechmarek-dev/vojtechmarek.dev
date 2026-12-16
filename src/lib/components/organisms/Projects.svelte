@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { Project } from '$lib/data/work-experiences';
+    import type { Project } from '#lib/data/work-experiences.ts';
     import DecorativeHeader from '../atoms/DecorativeHeader.svelte';
     import FeaturedProjectCard from '../molecules/FeaturedProjectCard.svelte';
     import ProjectCard from '../molecules/ProjectCard.svelte';
@@ -17,7 +17,7 @@
         <p class="description">Projects I've developed or contributed to across healthcare, integrations, and other fields.</p>
     </header>
 
-    {#each featured as project}
+    {#each featured as project (project.title)}
         <div class="featured-row">
             <FeaturedProjectCard
                 title={project.title}
@@ -32,7 +32,7 @@
 
     {#if regular.length}
         <div class="grid">
-            {#each regular as project}
+            {#each regular as project (project.title)}
                 <ProjectCard
                     title={project.title}
                     description={project.description}
@@ -46,7 +46,7 @@
 </section>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .projects-section {
         display: flex;

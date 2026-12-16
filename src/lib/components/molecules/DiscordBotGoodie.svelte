@@ -1,7 +1,7 @@
 <script lang="ts">
-    import GitHubIcon from '$lib/icons/GitHubIcon.svelte';
-    import ConsoleIcon from '$lib/icons/ConsoleIcon.svelte';
-    import ArrowIcon from '$lib/icons/ArrowIcon.svelte';
+    import GitHubIcon from '#lib/icons/GitHubIcon.svelte';
+    import ConsoleIcon from '#lib/icons/ConsoleIcon.svelte';
+    import ArrowIcon from '#lib/icons/ArrowIcon.svelte';
     import Button from '../atoms/Button.svelte';
     import Goodie from '../atoms/Goodie.svelte';
 </script>

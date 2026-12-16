@@ -14,7 +14,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .container {
         position: relative;

@@ -1,6 +1,6 @@
-@use '$lib/scss/_resets.scss';
-@use '$lib/scss/_themes.scss';
-@use '$lib/scss/_typography.scss';
+@use './_resets.scss';
+@use './_themes.scss';
+@use './_typography.scss';
 @use '@fontsource/ibm-plex-sans/300.css' as *;
 @use '@fontsource/ibm-plex-sans/400.css' as *;
 @use '@fontsource/ibm-plex-sans/500.css' as *;

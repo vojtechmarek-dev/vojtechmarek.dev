@@ -1,7 +1,7 @@
 <script lang="ts">
     import Goodie from '../atoms/Goodie.svelte';
-    import NavArrowIcon from '$lib/icons/NavArrowIcon.svelte';
-    import CalendarIcon from '$lib/icons/CalendarIcon.svelte';
+    import NavArrowIcon from '#lib/icons/NavArrowIcon.svelte';
+    import CalendarIcon from '#lib/icons/CalendarIcon.svelte';
     import Button from '../atoms/Button.svelte';
 
     let date = new Date();

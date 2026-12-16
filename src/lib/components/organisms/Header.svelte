@@ -1,10 +1,10 @@
 <script lang="ts">
     import Logo from '../atoms/Logo.svelte';
-    import Typewriter from '$lib/components/atoms/Typewriter.svelte';
-    import Navigation from '$lib/components/molecules/Navigation.svelte';
-    import { terminalLines } from '$lib/data/terminal-lines';
+    import Typewriter from '#lib/components/atoms/Typewriter.svelte';
+    import Navigation from '#lib/components/molecules/Navigation.svelte';
+    import { terminalLines } from '#lib/data/terminal-lines.ts';
 
-    let typerRef: any;
+    let typerRef: Typewriter | undefined;
 
     function onLogoClick() {
         typerRef?.start();
@@ -27,7 +27,7 @@
 </header>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     header.navigation-wrapper {
         position: relative;

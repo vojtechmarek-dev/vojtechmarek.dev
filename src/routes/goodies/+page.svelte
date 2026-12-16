@@ -1,6 +1,6 @@
 <script>
-    import GoodieGreet from '$lib/components/organisms/GoodieGreet.svelte';
-    import Goodies from '$lib/components/organisms/Goodies.svelte';
+    import GoodieGreet from '#lib/components/organisms/GoodieGreet.svelte';
+    import Goodies from '#lib/components/organisms/Goodies.svelte';
 </script>
 
 <GoodieGreet />
@@ -9,7 +9,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .goodies-container {
         display: flex;

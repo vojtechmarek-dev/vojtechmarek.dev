@@ -1,4 +1,4 @@
-@use '$lib/scss/breakpoints.scss';
+@use './_breakpoints.scss' as breakpoints;
 
 a {
     color: var(--color--text);

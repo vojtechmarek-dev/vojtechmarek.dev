@@ -1,8 +1,8 @@
 <script lang="ts">
     import { onDestroy } from 'svelte';
-    import DecorativeHeader from '$lib/components/atoms/DecorativeHeader.svelte';
-    import SkySimulator from '$lib/components/molecules/SkySimulator.svelte';
-    import { skySimulation } from '$lib/stores/sky-simulation.svelte';
+    import DecorativeHeader from '#lib/components/atoms/DecorativeHeader.svelte';
+    import SkySimulator from '#lib/components/molecules/SkySimulator.svelte';
+    import { skySimulation } from '#lib/stores/sky-simulation.svelte.ts';
 
     // Other pages show the real sky again
     onDestroy(() => {
@@ -45,7 +45,7 @@
 </section>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .container {
         position: relative;

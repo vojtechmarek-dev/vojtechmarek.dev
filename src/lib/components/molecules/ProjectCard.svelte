@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { Skill } from '$lib/data/work-experiences';
-    import InternetIcon from '$lib/icons/InternetIcon.svelte';
+    import type { Skill } from '#lib/data/work-experiences.ts';
+    import InternetIcon from '#lib/icons/InternetIcon.svelte';
     import Button from '../atoms/Button.svelte';
     import Card from '../atoms/Card.svelte';
     import DecorativeHeader from '../atoms/DecorativeHeader.svelte';
@@ -29,7 +29,7 @@
 
     <div class="footer" slot="footer">
         <div class="tags">
-            {#each skills as skill}
+            {#each skills as skill (skill.label)}
                 <Tag>{skill.label}</Tag>
             {/each}
         </div>

@@ -1,6 +1,6 @@
 <script>
-    import CurrentWeekGoodie from '$lib/components/molecules/CurrentWeekGoodie.svelte';
-    import WorkHoursGoodie from '$lib/components/molecules/WorkHoursGoodie.svelte';
+    import CurrentWeekGoodie from '#lib/components/molecules/CurrentWeekGoodie.svelte';
+    import WorkHoursGoodie from '#lib/components/molecules/WorkHoursGoodie.svelte';
     import DecorativeHeader from '../atoms/DecorativeHeader.svelte';
     import DiscordBotGoodie from '../molecules/DiscordBotGoodie.svelte';
     import ReactionTimeGameGoodie from '../molecules/ReactionTimeGameGoodie.svelte';
@@ -42,7 +42,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .goodie-section {
         gap: 10px;

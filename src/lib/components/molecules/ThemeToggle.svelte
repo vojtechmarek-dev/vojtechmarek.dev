@@ -1,8 +1,8 @@
 <script lang="ts">
-    import MoonIcon from '$lib/icons/MoonIcon.svelte';
-    import SunIcon from '$lib/icons/SunIcon.svelte';
+    import MoonIcon from '#lib/icons/MoonIcon.svelte';
+    import SunIcon from '#lib/icons/SunIcon.svelte';
     import { fade } from 'svelte/transition';
-    import { theme } from '$lib/stores/theme';
+    import { theme } from '#lib/stores/theme.ts';
     import { onDestroy, onMount } from 'svelte';
 
     let visible = false;
@@ -16,7 +16,7 @@
     });
 
     function toggleTheme() {
-        $theme === 'dark' ? theme.set('light') : theme.set('dark');
+        theme.set($theme === 'dark' ? 'light' : 'dark');
     }
 
     onDestroy(() => {

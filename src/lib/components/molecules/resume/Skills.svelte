@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Tag from '$lib/components/atoms/Tag.svelte';
+    import Tag from '#lib/components/atoms/Tag.svelte';
 </script>
 
 <ul class="resume-skills">

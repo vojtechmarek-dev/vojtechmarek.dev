@@ -1,9 +1,10 @@
 <script lang="ts">
     // Controls for previewing the sky over the hills at any date and time.
-    import { browser } from '$app/environment';
-    import { skySimulation } from '$lib/stores/sky-simulation.svelte';
-    import { getIlluminatedFraction, getMoonCycle, toMoonPhase } from '$lib/utils/moon-phase';
-    import { getMoonriseHour, getSkyPosition, SUNRISE_HOUR } from '$lib/utils/sky';
+    /* eslint-disable svelte/prefer-svelte-reactivity -- the dates changed here are local copies, which are then assigned to the state as a whole */
+    import { browser } from '$app/env';
+    import { skySimulation } from '#lib/stores/sky-simulation.svelte.ts';
+    import { getIlluminatedFraction, getMoonCycle, toMoonPhase } from '#lib/utils/moon-phase.ts';
+    import { getMoonriseHour, getSkyPosition, SUNRISE_HOUR } from '#lib/utils/sky.ts';
 
     interface Props {
         /**
@@ -188,7 +189,7 @@
 {/if}
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .sky-simulator {
         font-family: var(--font--mono);

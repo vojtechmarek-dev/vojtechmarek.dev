@@ -1,26 +1,29 @@
 <script lang="ts">
-    import GitHubIcon from '$lib/icons/GitHubIcon.svelte';
-    import LinkedInIcon from '$lib/icons/LinkedInIcon.svelte';
+    import { resolve } from '$app/paths';
+    import GitHubIcon from '#lib/icons/GitHubIcon.svelte';
+    import LinkedInIcon from '#lib/icons/LinkedInIcon.svelte';
     let { onCloseMenu } = $props();
 </script>
 
-<a class="menu-link" href="/" role="menuitem" onclick={onCloseMenu}>~/</a>
-<a class="menu-link" href="/resume" role="menuitem" onclick={onCloseMenu}>resume</a>
-<a class="menu-link" href="/goodies" role="menuitem" onclick={onCloseMenu}>goodies</a>
+<a class="menu-link" href={resolve('/')} role="menuitem" onclick={onCloseMenu}>~/</a>
+<a class="menu-link" href={resolve('/resume')} role="menuitem" onclick={onCloseMenu}>resume</a>
+<a class="menu-link" href={resolve('/goodies')} role="menuitem" onclick={onCloseMenu}>goodies</a>
 
 <hr class="divider" />
 
-<a class="menu-link" target="_blank" rel="noopener noreferrer" href="https://github.com/vojtechmarek-dev" role="menuitem" onclick={onCloseMenu}
-    ><GitHubIcon />GitHub</a
->
+<a class="menu-link" target="_blank" rel="noopener noreferrer" href="https://github.com/vojtechmarek-dev" role="menuitem" onclick={onCloseMenu}>
+    <GitHubIcon />GitHub
+</a>
 <a
     class="menu-link"
     target="_blank"
     rel="noopener noreferrer"
     href="https://www.linkedin.com/in/vojtechmarek-dev/"
     role="menuitem"
-    onclick={onCloseMenu}><LinkedInIcon />LinkedIn</a
+    onclick={onCloseMenu}
 >
+    <LinkedInIcon />LinkedIn
+</a>
 
 <style lang="scss">
     .menu-link {

@@ -1,14 +1,14 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { dev } from '$app/environment';
+    import { dev } from '$app/env';
     import { page } from '$app/state';
 
-    import Moon from '$lib/components/atoms/Moon.svelte';
-    import Stars from '$lib/components/atoms/Stars.svelte';
-    import Sun from '$lib/components/atoms/Sun.svelte';
-    import { skySimulation } from '$lib/stores/sky-simulation.svelte';
-    import { getIlluminatedFraction, getMoonCycle } from '$lib/utils/moon-phase';
-    import { getMoonriseHour, getSkyPosition, SUNRISE_HOUR } from '$lib/utils/sky';
+    import Moon from '#lib/components/atoms/Moon.svelte';
+    import Stars from '#lib/components/atoms/Stars.svelte';
+    import Sun from '#lib/components/atoms/Sun.svelte';
+    import { skySimulation } from '#lib/stores/sky-simulation.svelte.ts';
+    import { getIlluminatedFraction, getMoonCycle } from '#lib/utils/moon-phase.ts';
+    import { getMoonriseHour, getSkyPosition, SUNRISE_HOUR } from '#lib/utils/sky.ts';
 
     // The sun and moon move a pixel or two a minute, so reading the clock this often keeps them gliding smoothly
     const SKY_REFRESH_MS = 10_000;
@@ -68,7 +68,7 @@
         </div>
         <!-- The sky goodie has its own simulator; in development the home page gets one too -->
         {#if dev && page.route.id === '/'}
-            {#await import('$lib/components/molecules/SkySimulator.svelte') then { default: SkySimulator }}
+            {#await import('#lib/components/molecules/SkySimulator.svelte') then { default: SkySimulator }}
                 <SkySimulator variant="floating" />
             {/await}
         {/if}
@@ -84,7 +84,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .hill-part {
         background: var(--color--page-background);

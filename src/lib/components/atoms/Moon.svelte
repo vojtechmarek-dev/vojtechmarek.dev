@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { getIlluminatedFraction, getMoonLitPath } from '$lib/utils/moon-phase';
+    import { getIlluminatedFraction, getMoonLitPath } from '#lib/utils/moon-phase.ts';
 
     interface Props {
         /** Where the moon is in its cycle: 0 new moon, 0.25 first quarter, 0.5 full moon, 0.75 last quarter. */

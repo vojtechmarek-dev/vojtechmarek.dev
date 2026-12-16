@@ -1,7 +1,7 @@
 <script lang="ts">
-    import ArrowIcon from '$lib/icons/ArrowIcon.svelte';
-    //import SuitcaseIcon from '$lib/icons/SuitcaseIcon.svelte';
-    import WrenchIcon from '$lib/icons/WrenchIcon.svelte';
+    import ArrowIcon from '#lib/icons/ArrowIcon.svelte';
+    //import SuitcaseIcon from '#lib/icons/SuitcaseIcon.svelte';
+    import WrenchIcon from '#lib/icons/WrenchIcon.svelte';
     import Button from '../atoms/Button.svelte';
     import DecorativeHeader from '../atoms/DecorativeHeader.svelte';
 </script>
@@ -35,7 +35,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .container {
         padding: 80px 0 200px;
@@ -113,12 +113,7 @@
                         left: -120%;
                         width: 60%;
                         height: 100%;
-                        background: linear-gradient(
-                            120deg,
-                            transparent 0%,
-                            rgba(255, 255, 255, 0.18) 50%,
-                            transparent 100%
-                        );
+                        background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
                         transform: skewX(-20deg);
                         pointer-events: none;
                     }
@@ -158,7 +153,6 @@
                     }
                 }
             }
-
 
             @keyframes hero-button-shine {
                 from {

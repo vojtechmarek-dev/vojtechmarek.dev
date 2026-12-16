@@ -3,7 +3,7 @@
     import { cubicOut } from 'svelte/easing';
     import MenuLinks from './MenuLinks.svelte';
 
-    let { onClose } = $props<{ onClose: () => void }>();
+    let { onClose }: { onClose: () => void } = $props();
 
     let containerEl: HTMLDivElement | null = null;
 </script>

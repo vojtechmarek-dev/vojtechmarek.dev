@@ -1,13 +1,13 @@
 <script lang="ts">
-    import type { WorkExperience } from '$lib/data/work-experiences';
-    import CircleIcon from '$lib/icons/CircleIcon.svelte';
-    import PinIcon from '$lib/icons/PinIcon.svelte';
+    import type { WorkExperience } from '#lib/data/work-experiences.ts';
+    import CircleIcon from '#lib/icons/CircleIcon.svelte';
+    import PinIcon from '#lib/icons/PinIcon.svelte';
 
     export let entries: WorkExperience[];
 </script>
 
 <div class="resume-experience">
-    {#each entries as entry}
+    {#each entries as entry (entry.title)}
         <div class="experience" class:current={entry.current}>
             <!-- Main Job Timeline -->
             <div class="timeline">
@@ -41,7 +41,7 @@
                 <!-- SECONDMENT / BRANCH LOGIC -->
                 {#if entry.secondments && entry.secondments.length > 0}
                     <div class="secondments-container">
-                        {#each entry.secondments as secondment}
+                        {#each entry.secondments as secondment (secondment.title)}
                             <div class="experience secondment">
                                 <!-- Horizontal connector visual -->
                                 <div class="branch-connector"></div>
@@ -76,7 +76,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .resume-experience {
         .experience {

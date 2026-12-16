@@ -1,9 +1,11 @@
 <script>
-    import CurrentWeekGoodie from '$lib/components/molecules/CurrentWeekGoodie.svelte';
-    import WorkHoursGoodie from '$lib/components/molecules/WorkHoursGoodie.svelte';
+    import CurrentWeekGoodie from '#lib/components/molecules/CurrentWeekGoodie.svelte';
+    import WorkHoursGoodie from '#lib/components/molecules/WorkHoursGoodie.svelte';
     import DecorativeHeader from '../atoms/DecorativeHeader.svelte';
     import DiscordBotGoodie from '../molecules/DiscordBotGoodie.svelte';
     import ReactionTimeGameGoodie from '../molecules/ReactionTimeGameGoodie.svelte';
+    import RootineGoodie from '../molecules/RootineGoodie.svelte';
+    import SkyGoodie from '../molecules/SkyGoodie.svelte';
 </script>
 
 <div class="goodies inside">
@@ -28,17 +30,19 @@
                 <h2>For fun</h2>
                 <span class="path">~/goodies/fun</span>
             </div>
-            <span class="count">2 items</span>
+            <span class="count">4 items</span>
         </header>
         <div class="goodie-block">
             <ReactionTimeGameGoodie />
             <DiscordBotGoodie />
+            <RootineGoodie />
+            <SkyGoodie />
         </div>
     </section>
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .goodie-section {
         gap: 10px;
@@ -92,13 +96,12 @@
     }
 
     .goodie-block {
-        display: flex;
-        flex-direction: row;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Forces exactly 2 equal columns */
         gap: 20px;
-        align-items: stretch;
 
         @include breakpoints.for-phone-only {
-            flex-direction: column;
+            grid-template-columns: 1fr; /* Drops down to a single column on mobile */
         }
     }
 </style>

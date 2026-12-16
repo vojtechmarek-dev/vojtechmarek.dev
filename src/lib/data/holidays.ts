@@ -1,4 +1,4 @@
-import '$lib/utils/date-extensions';
+import '#lib/utils/date-extensions.ts';
 
 const currentYear = new Date().getFullYear();
 

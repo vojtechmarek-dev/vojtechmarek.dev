@@ -1,76 +1,77 @@
 <script lang="ts">
-    import { theme } from '$lib/stores/theme';
     import { onMount } from 'svelte';
+    import { dev } from '$app/env';
     import { page } from '$app/state';
 
-    import Moon from '$lib/components/atoms/Moon.svelte';
-    import { getMoonPhase, MoonPhase } from '$lib/utils/moon-phase';
-    import Sun from '../atoms/Sun.svelte';
+    import Moon from '#lib/components/atoms/Moon.svelte';
+    import Stars from '#lib/components/atoms/Stars.svelte';
+    import Sun from '#lib/components/atoms/Sun.svelte';
+    import { skySimulation } from '#lib/stores/sky-simulation.svelte.ts';
+    import { getIlluminatedFraction, getMoonCycle } from '#lib/utils/moon-phase.ts';
+    import { getMoonriseHour, getSkyPosition, SUNRISE_HOUR } from '#lib/utils/sky.ts';
 
-    let isSun = $state($theme === 'light');
-    let isVisible = $state(false);
-    let isTransitioning = $state(false);
-    let isMounted = false;
-    let moonPhase = $state(getMoonPhase());
+    // The sun and moon move a pixel or two a minute, so reading the clock this often keeps them gliding smoothly
+    const SKY_REFRESH_MS = 10_000;
+    // Pages that show the sky over the hills: the home page, and the sky goodie with its simulator
+    const SKY_ROUTES = ['/', '/goodies/sky'];
+
+    let isMounted = $state(false);
+    let realNow = $state(new Date());
+    // The sky simulator can show another time
+    const now = $derived(skySimulation.now ?? realNow);
+
+    const moonCycle = $derived(getMoonCycle(now));
+    const sun = $derived(getSkyPosition(now, SUNRISE_HOUR));
+    const moon = $derived(getSkyPosition(now, getMoonriseHour(moonCycle)));
+    // How much a moon that is up washes out the stars
+    const moonlight = $derived(moon.isUp ? getIlluminatedFraction(moonCycle) : 0);
 
     onMount(() => {
-        // Initial rise animation
-        isVisible = true;
+        const refreshSky = () => {
+            realNow = new Date();
+        };
+        // Timers are throttled in background tabs, so catch up as soon as the page is shown again
+        const onVisibilityChange = () => {
+            if (document.visibilityState === 'visible') {
+                refreshSky();
+            }
+        };
+
+        // Initial rise animation, to wherever the sun and moon are at the moment
+        refreshSky();
         isMounted = true;
-    });
 
-    $effect(() => {
-        // This effect depends on $theme.
-        const currentTheme = $theme;
-
-        // Don't do the hide/show transition on the first evaluation,
-        // wait for mount to handle the initial animation.
-        if (!isMounted) {
-            return;
-        }
-
-        isTransitioning = true;
-
-        const timeoutId = setTimeout(() => {
-            isSun = currentTheme === 'light';
-            isTransitioning = false;
-        }, 500); // This duration should match the CSS transition time
+        const intervalId = setInterval(refreshSky, SKY_REFRESH_MS);
+        document.addEventListener('visibilitychange', onVisibilityChange);
 
         return () => {
-            clearTimeout(timeoutId);
+            clearInterval(intervalId);
+            document.removeEventListener('visibilitychange', onVisibilityChange);
         };
     });
 </script>
 
 <div class="hill-part">
-    {#if page.route.id === '/'}
-        <div class="sun-moon" class:visible={isVisible && !isTransitioning} class:sun={isSun} class:moon={!isSun}>
-            {#if isSun}
+    {#if SKY_ROUTES.includes(page.route.id ?? '')}
+        <!-- The real sky, by the visitor's clock. The theme only decides how it looks: the sun shines in the light theme,
+             the stars come out in the dark one, and the moon shows in both whenever it is up. -->
+        <div class="sky" aria-hidden="true">
+            <div class="stars" class:visible={isMounted} style:--moonlight={moonlight.toFixed(3)}>
+                <Stars />
+            </div>
+            <div class="sun-moon moon" class:visible={isMounted && moon.isUp} style:--arc-x={moon.x.toFixed(4)} style:--arc-y={moon.y.toFixed(4)}>
+                <Moon cycle={moonCycle} />
+            </div>
+            <div class="sun-moon sun" class:visible={isMounted && sun.isUp} style:--arc-x={sun.x.toFixed(4)} style:--arc-y={sun.y.toFixed(4)}>
                 <Sun />
-            {:else}
-                <!-- Display the moon phase icon -->
-                <Moon />
-                <!-- Uncomment the following lines if you want to display the moon phase text
-		
-         {#if moonPhase === MoonPhase.NewMoon}
-                <div>New Moon</div>
-            {:else if moonPhase === MoonPhase.WaxingCrescent}
-                <div>Waxing Crescent</div>
-            {:else if moonPhase === MoonPhase.FirstQuarter}
-                <div>First Quarter</div>
-            {:else if moonPhase === MoonPhase.WaxingGibbous}
-                <div>Waxing Gibbous</div>
-            {:else if moonPhase === MoonPhase.FullMoon}
-                <Moon />
-            {:else if moonPhase === MoonPhase.WaningGibbous}
-                <div>Waning Gibbous</div>
-            {:else if moonPhase === MoonPhase.LastQuarter}
-                <div>Last Quarter</div>
-            {:else if moonPhase === MoonPhase.WaningCrescent}
-                <div>Waning Crescent</div>
-            {/if} -->
-            {/if}
+            </div>
         </div>
+        <!-- The sky goodie has its own simulator; in development the home page gets one too -->
+        {#if dev && page.route.id === '/'}
+            {#await import('#lib/components/molecules/SkySimulator.svelte') then { default: SkySimulator }}
+                <SkySimulator variant="floating" />
+            {/await}
+        {/if}
     {/if}
     <svg class="transition-hill" viewBox="0 0 1599 135" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
@@ -83,7 +84,7 @@
 </div>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .hill-part {
         background: var(--color--page-background);
@@ -96,33 +97,83 @@
         }
     }
 
-    .sun-moon {
+    .sky {
+        // The arc the sun and moon travel along, measured to their centres
+        --body-size: 128px;
+        // Rises right of the hero text (100px page padding + 600px text + room for the body)
+        --arc-start: max(45%, 790px);
+        --arc-end: calc(100% - var(--body-size) / 2);
+        // Peaks just below the floating navigation
+        --arc-top: 170px;
+        // Rises and sets fully hidden behind the hills
+        --arc-horizon: calc(100% + var(--body-size) / 2);
+
         position: absolute;
-        top: 30%;
-        left: 80%;
-        width: 128px;
-        height: 128px;
-        transition: all 0.5s ease-in-out;
-        transform: translate(-50%, 150px); /* Start off-screen */
-        opacity: 0;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
         z-index: 2; /* Below the hills */
 
-        @include breakpoints.for-phone-only {
+        // No room left next to the hero text
+        @include breakpoints.for-tablet-portrait-down {
             display: none;
         }
+    }
+
+    .stars {
+        position: absolute;
+        inset: 0;
+        color: var(--color--moon);
+        opacity: 0;
+        transition: opacity 0.5s ease-in-out;
+        // Keep the stars clear of the hero text
+        -webkit-mask-image: linear-gradient(to right, transparent 700px, #000 820px);
+        mask-image: linear-gradient(to right, transparent 700px, #000 820px);
+    }
+
+    /* The stars come out in the dark theme, fainter while a bright moon is up */
+    :global([data-theme='dark']) .stars.visible {
+        opacity: calc(1 - 0.6 * var(--moonlight));
+    }
+
+    .sun-moon {
+        --sink: 150px; /* How far below its spot a hidden body waits */
+
+        position: absolute;
+        left: calc(var(--arc-start) + var(--arc-x, 0.5) * (var(--arc-end) - var(--arc-start)));
+        top: calc(var(--arc-top) + var(--arc-y, 0) * (var(--arc-horizon) - var(--arc-top)));
+        width: var(--body-size);
+        height: var(--body-size);
+        transition:
+            transform 0.5s ease-in-out,
+            opacity 0.5s ease-in-out,
+            color 0.5s ease-in-out;
+        transform: translate(-50%, calc(-50% + var(--sink)));
+        opacity: 0;
 
         &.visible {
-            transform: translate(-50%, 0); /* Move to original position */
+            --sink: 0px; /* Rise to its spot on the arc */
             opacity: 1;
         }
 
         &.sun {
             color: var(--color--sun);
+            z-index: 1; /* In front of the moon, which passes close by around new moon */
         }
 
         &.moon {
             color: var(--color--moon);
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    /* The sun only shines in the light theme */
+    :global([data-theme='dark']) .sun-moon.sun {
+        --sink: 150px;
+        opacity: 0;
     }
 
     .transition-hill {

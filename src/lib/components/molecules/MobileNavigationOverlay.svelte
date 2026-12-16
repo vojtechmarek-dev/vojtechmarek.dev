@@ -1,15 +1,18 @@
 <script lang="ts">
     import { fade, fly } from 'svelte/transition';
     import { cubicOut } from 'svelte/easing';
+    import { resolve } from '$app/paths';
     import Logo from '../atoms/Logo.svelte';
     import MenuLinks from './MenuLinks.svelte';
-    import XmarkIcon from '$lib/icons/XmarkIcon.svelte';
+    import XmarkIcon from '#lib/icons/XmarkIcon.svelte';
 
-    let { open, overlayId, onCloseMenu } = $props<{
+    interface Props {
         open: boolean;
         overlayId: string;
         onCloseMenu: () => void;
-    }>();
+    }
+
+    let { open, overlayId, onCloseMenu }: Props = $props();
 
     function onBackdropKeydown(event: KeyboardEvent) {
         if (event && (event.key === 'Enter' || event.key === ' ')) {
@@ -41,7 +44,7 @@
         ></div>
         <div class="panel" in:fly={{ x: -40, duration: 600, easing: cubicOut }} out:fly={{ x: -40, duration: 500, easing: cubicOut }}>
             <div class="panel-top">
-                <a class="logo" href="/" aria-label="Site logo" onclick={onCloseMenu}>
+                <a class="logo" href={resolve('/')} aria-label="Site logo" onclick={onCloseMenu}>
                     <Logo />
                 </a>
                 <button class="close" aria-label="Close navigation" onclick={onCloseMenu}>

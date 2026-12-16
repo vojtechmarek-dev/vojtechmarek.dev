@@ -23,7 +23,7 @@
 </footer>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     footer {
         font-family: var(--font--mono);

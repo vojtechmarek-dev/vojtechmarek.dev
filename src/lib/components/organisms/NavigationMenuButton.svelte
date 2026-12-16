@@ -1,12 +1,14 @@
 <script lang="ts">
-    import MenuIcon from '$lib/icons/MenuIcon.svelte';
-    import XmarkIcon from '$lib/icons/XmarkIcon.svelte';
+    import MenuIcon from '#lib/icons/MenuIcon.svelte';
+    import XmarkIcon from '#lib/icons/XmarkIcon.svelte';
 
-    let { open, overlayId, onToggle } = $props<{
+    interface Props {
         open: boolean;
         overlayId: string;
         onToggle: () => void;
-    }>();
+    }
+
+    let { open, overlayId, onToggle }: Props = $props();
 </script>
 
 <div class="toggle-button-wrapper">

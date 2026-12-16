@@ -1,6 +1,6 @@
 <script>
-    import Resume from '$lib/components/organisms/Resume.svelte';
-    import { title } from '$lib/data/meta';
+    import Resume from '#lib/components/organisms/Resume.svelte';
+    import { title } from '#lib/data/meta.ts';
 </script>
 
 <svelte:head>

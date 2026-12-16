@@ -1,6 +1,6 @@
 <script lang="ts">
-    import { WORK_EXPERIENCE_LIST, yearsOfExperience } from '$lib/data/work-experiences';
-    import Title from '$lib/components/molecules/resume/Title.svelte';
+    import { WORK_EXPERIENCE_LIST, yearsOfExperience } from '#lib/data/work-experiences.ts';
+    import Title from '#lib/components/molecules/resume/Title.svelte';
     import Contact from '../molecules/resume/Contact.svelte';
     import Experience from '../molecules/resume/Experience.svelte';
     import SectionTitle from '../molecules/resume/SectionTitle.svelte';
@@ -50,7 +50,7 @@
 </article>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss' as breakpoints;
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .resume {
         border: 1px solid var(--color--border-strong);

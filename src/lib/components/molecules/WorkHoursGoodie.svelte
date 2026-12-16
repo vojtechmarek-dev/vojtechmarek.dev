@@ -1,30 +1,23 @@
 <script lang="ts">
     import Goodie from '../atoms/Goodie.svelte';
-    import NavArrowIcon from '$lib/icons/NavArrowIcon.svelte';
-    import WatchIcon from '$lib/icons/WatchIcon.svelte';
-    import { getFirstDayOfMonth, getLastDateOfMonth, getBusinessAndHolidays, getPreviousMonthDate, getNextMonthDate } from '$lib/utils/dates';
+    import NavArrowIcon from '#lib/icons/NavArrowIcon.svelte';
+    import WatchIcon from '#lib/icons/WatchIcon.svelte';
+    import { getFirstDayOfMonth, getLastDateOfMonth, getBusinessAndHolidays, getPreviousMonthDate, getNextMonthDate } from '#lib/utils/dates.ts';
     import Button from '../atoms/Button.svelte';
 
     export let workDayHours = 8;
 
-    let date = new Date();
-    let month = date.toLocaleString('en', { month: 'long' });
-    let currentYear = date.getFullYear();
-    let year = currentYear;
+    const currentYear = new Date().getFullYear();
 
-    let { workDays, businessdayHolidays, weekendHolidays } = { workDays: 0, businessdayHolidays: 0, weekendHolidays: 0 };
+    let date = new Date();
     let holidaysOn = true;
 
-    $: {
-        month = date.toLocaleString('en', { month: 'long' });
-        year = date.getFullYear();
-        const firstDay = getFirstDayOfMonth(date);
-        const lastDay = getLastDateOfMonth(date);
-        let { businessDays, holidays: holidayDistribution } = getBusinessAndHolidays(firstDay, lastDay, holidaysOn);
-        workDays = businessDays;
-        businessdayHolidays = holidayDistribution.businessdayHolidays;
-        weekendHolidays = holidayDistribution.weekendHolidays;
-    }
+    $: month = date.toLocaleString('en', { month: 'long' });
+    $: year = date.getFullYear();
+    $: ({
+        businessDays: workDays,
+        holidays: { businessdayHolidays, weekendHolidays }
+    } = getBusinessAndHolidays(getFirstDayOfMonth(date), getLastDateOfMonth(date), holidaysOn));
 </script>
 
 <Goodie>
@@ -69,7 +62,7 @@
 </Goodie>
 
 <style lang="scss">
-    @use '$lib/scss/breakpoints.scss';
+    @use '#lib/scss/_breakpoints.scss' as breakpoints;
 
     .stats {
         display: flex;

@@ -2,8 +2,8 @@
     import { onDestroy } from 'svelte';
     import Goodie from '../atoms/Goodie.svelte';
     import Button from '../atoms/Button.svelte';
-    import PlayIcon from '$lib/icons/PlayIcon.svelte';
-    import ArrowIcon from '$lib/icons/ArrowIcon.svelte';
+    import PlayIcon from '#lib/icons/PlayIcon.svelte';
+    import ArrowIcon from '#lib/icons/ArrowIcon.svelte';
 
     type GameState = 'waiting' | 'ready' | 'clicking';
 
@@ -11,9 +11,11 @@
     let startTime = 0;
     let reactionTime: number | string | null = null;
     let bestTime: number | null = null;
-    let timeout: number;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
 
-    $: if (state === 'ready') {
+    function startWaiting() {
+        state = 'ready';
+        reactionTime = null;
         timeout = setTimeout(
             () => {
                 state = 'clicking';
@@ -29,8 +31,7 @@
 
     function handleClick() {
         if (state === 'waiting') {
-            state = 'ready';
-            reactionTime = null;
+            startWaiting();
         } else if (state === 'clicking') {
             const time = Date.now() - startTime;
             reactionTime = time;

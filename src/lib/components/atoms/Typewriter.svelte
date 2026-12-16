@@ -10,13 +10,7 @@
         show?: boolean;
     }
 
-    let {
-        messages = [],
-        speed = 35,
-        hold = 1200,
-        deleteSpeed = 28,
-        show = $bindable(false)
-    }: TypewriterConfig = $props();
+    let { messages = [], speed = 35, hold = 1200, deleteSpeed = 28, show = $bindable(false) }: TypewriterConfig = $props();
 
     let text = $state('');
     let cursorVisible = $state(true);

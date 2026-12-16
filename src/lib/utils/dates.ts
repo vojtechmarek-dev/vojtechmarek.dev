@@ -1,4 +1,4 @@
-import { HOLIDAYS_DB, getFixedHolidaysForYear, getFloatingHolidaysForYear } from '$lib/data/holidays';
+import { HOLIDAYS_DB, getFixedHolidaysForYear, getFloatingHolidaysForYear } from '#lib/data/holidays.ts';
 
 export type BusinessAndHolidays = {
     businessDays: number;
@@ -13,7 +13,7 @@ export type HolidayDistribution = {
 export function getBusinessAndHolidays(startDate: Date, endDate: Date, holidaysOn = true): BusinessAndHolidays {
     let businessDays = 0;
 
-    let holidayDistribution: HolidayDistribution = {
+    const holidayDistribution: HolidayDistribution = {
         weekendHolidays: 0,
         businessdayHolidays: 0
     };

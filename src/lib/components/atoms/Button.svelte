@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { HttpRegex } from '$lib/utils/regex';
+    import { HttpRegex } from '#lib/utils/regex.ts';
 
     export let size: 'icon-only-mini' | 'icon-only' | 'small' | 'medium' | 'large' = 'medium';
     export let style: 'solid' | 'understated' | 'clear' | 'tint' | 'accent' | 'primary' = 'solid';

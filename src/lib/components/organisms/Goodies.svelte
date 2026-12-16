@@ -5,6 +5,7 @@
     import DiscordBotGoodie from '../molecules/DiscordBotGoodie.svelte';
     import ReactionTimeGameGoodie from '../molecules/ReactionTimeGameGoodie.svelte';
     import RootineGoodie from '../molecules/RootineGoodie.svelte';
+    import SkyGoodie from '../molecules/SkyGoodie.svelte';
 </script>
 
 <div class="goodies inside">
@@ -29,12 +30,13 @@
                 <h2>For fun</h2>
                 <span class="path">~/goodies/fun</span>
             </div>
-            <span class="count">3 items</span>
+            <span class="count">4 items</span>
         </header>
         <div class="goodie-block">
             <ReactionTimeGameGoodie />
             <DiscordBotGoodie />
             <RootineGoodie />
+            <SkyGoodie />
         </div>
     </section>
 </div>

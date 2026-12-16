@@ -16,7 +16,7 @@
     @include mixins.define-color('text-faint', #8e8e9c); // use it
     @include mixins.define-color('text-inverse', #f3f3ee);
     @include mixins.define-color('sun', #ffc700);
-    @include mixins.define-color('moon', #f0f0f0);
+    @include mixins.define-color('moon', #d0d6e1); // pale, like the moon by day
     @include mixins.define-color('code-panel-bg', #1a1a24);
 }
 

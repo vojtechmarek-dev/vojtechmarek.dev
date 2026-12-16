@@ -1,6 +1,67 @@
-<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-        d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"
-        fill="currentColor"
-    />
+<script lang="ts">
+    import { getIlluminatedFraction, getMoonLitPath } from '$lib/utils/moon-phase';
+
+    interface Props {
+        /** Where the moon is in its cycle: 0 new moon, 0.25 first quarter, 0.5 full moon, 0.75 last quarter. */
+        cycle: number;
+    }
+
+    let { cycle }: Props = $props();
+
+    const id = $props.id();
+    const litPath = $derived(getMoonLitPath(cycle, 75, 75, 60));
+    const glow = $derived(0.1 * getIlluminatedFraction(cycle));
+</script>
+
+<svg viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <clipPath id="moon-lit-{id}">
+            <path d={litPath} />
+        </clipPath>
+    </defs>
+
+    <!-- Glow: none at new moon, strongest at full moon -->
+    <circle class="glow" cx="75" cy="75" r="70" fill="currentColor" style:--glow={glow.toFixed(3)} />
+    <!-- The moon blocks whatever is behind it, like the stars -->
+    <circle class="body" cx="75" cy="75" r="60" />
+    <!-- The dark side, faintly visible against the night sky -->
+    <circle class="dark-side" cx="75" cy="75" r="60" fill="currentColor" />
+    <!-- The lit side, with a few maria -->
+    <g clip-path="url(#moon-lit-{id})">
+        <circle cx="75" cy="75" r="60" fill="currentColor" />
+        <g fill="#000" opacity="0.07">
+            <circle cx="57" cy="55" r="13" />
+            <circle cx="84" cy="52" r="9" />
+            <circle cx="93" cy="72" r="10" />
+            <circle cx="114" cy="64" r="5" />
+            <circle cx="50" cy="82" r="10" />
+            <circle cx="71" cy="99" r="7" />
+            <circle cx="88" cy="113" r="3" />
+        </g>
+    </g>
 </svg>
+
+<style>
+    .glow,
+    .dark-side {
+        transition: opacity 0.5s ease-in-out;
+    }
+
+    .glow {
+        opacity: var(--glow);
+    }
+
+    .body {
+        fill: var(--color--page-background);
+    }
+
+    .dark-side {
+        opacity: 0.14;
+    }
+
+    /* By day only the lit side shows, pale against the sky */
+    :global([data-theme='light']) .glow,
+    :global([data-theme='light']) .dark-side {
+        opacity: 0;
+    }
+</style>

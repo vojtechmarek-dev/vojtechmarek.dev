@@ -1,18 +1,24 @@
 <script lang="ts">
     import { onMount } from 'svelte';
+    import { dev } from '$app/environment';
     import { page } from '$app/state';
 
     import Moon from '$lib/components/atoms/Moon.svelte';
     import Stars from '$lib/components/atoms/Stars.svelte';
     import Sun from '$lib/components/atoms/Sun.svelte';
+    import { skySimulation } from '$lib/stores/sky-simulation.svelte';
     import { getIlluminatedFraction, getMoonCycle } from '$lib/utils/moon-phase';
     import { getMoonriseHour, getSkyPosition, SUNRISE_HOUR } from '$lib/utils/sky';
 
     // The sun and moon move a pixel or two a minute, so reading the clock this often keeps them gliding smoothly
     const SKY_REFRESH_MS = 10_000;
+    // Pages that show the sky over the hills: the home page, and the sky goodie with its simulator
+    const SKY_ROUTES = ['/', '/goodies/sky'];
 
     let isMounted = $state(false);
-    let now = $state(new Date());
+    let realNow = $state(new Date());
+    // The sky simulator can show another time
+    const now = $derived(skySimulation.now ?? realNow);
 
     const moonCycle = $derived(getMoonCycle(now));
     const sun = $derived(getSkyPosition(now, SUNRISE_HOUR));
@@ -22,7 +28,7 @@
 
     onMount(() => {
         const refreshSky = () => {
-            now = new Date();
+            realNow = new Date();
         };
         // Timers are throttled in background tabs, so catch up as soon as the page is shown again
         const onVisibilityChange = () => {
@@ -46,7 +52,7 @@
 </script>
 
 <div class="hill-part">
-    {#if page.route.id === '/'}
+    {#if SKY_ROUTES.includes(page.route.id ?? '')}
         <!-- The real sky, by the visitor's clock. The theme only decides how it looks: the sun shines in the light theme,
              the stars come out in the dark one, and the moon shows in both whenever it is up. -->
         <div class="sky" aria-hidden="true">
@@ -60,6 +66,12 @@
                 <Sun />
             </div>
         </div>
+        <!-- The sky goodie has its own simulator; in development the home page gets one too -->
+        {#if dev && page.route.id === '/'}
+            {#await import('$lib/components/molecules/SkySimulator.svelte') then { default: SkySimulator }}
+                <SkySimulator variant="floating" />
+            {/await}
+        {/if}
     {/if}
     <svg class="transition-hill" viewBox="0 0 1599 135" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path

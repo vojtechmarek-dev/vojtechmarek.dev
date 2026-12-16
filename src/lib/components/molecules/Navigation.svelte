@@ -39,7 +39,7 @@
 <nav class="nav-links" aria-label="Main">
     <a class="nav-link" class:active={$page.url.pathname === '/'} href="/">~/</a>
     <a class="nav-link" class:active={$page.url.pathname === '/resume'} href="/resume">resume</a>
-    <a class="nav-link" class:active={$page.url.pathname === '/goodies'} href="/goodies">goodies</a>
+    <a class="nav-link" class:active={$page.url.pathname.startsWith('/goodies')} href="/goodies">goodies</a>
 </nav>
 <span class="nav-separator">|</span>
 <ThemeToggle />

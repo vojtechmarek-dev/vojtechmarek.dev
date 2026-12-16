@@ -22,6 +22,8 @@
 
     <!-- Glow: none at new moon, strongest at full moon -->
     <circle class="glow" cx="75" cy="75" r="70" fill="currentColor" style:--glow={glow.toFixed(3)} />
+    <!-- The moon blocks whatever is behind it, like the stars -->
+    <circle class="body" cx="75" cy="75" r="60" />
     <!-- The dark side, faintly visible against the night sky -->
     <circle class="dark-side" cx="75" cy="75" r="60" fill="currentColor" />
     <!-- The lit side, with a few maria -->
@@ -47,6 +49,10 @@
 
     .glow {
         opacity: var(--glow);
+    }
+
+    .body {
+        fill: var(--color--page-background);
     }
 
     .dark-side {
